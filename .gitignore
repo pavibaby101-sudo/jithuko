@@ -1,0 +1,17 @@
+# API Keys - NEVER COMMIT
+site/js/config.js
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
