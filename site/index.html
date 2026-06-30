@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Royale | Premium Streetwear</title>
+    <meta name="description" content="Urban Royale - Premium streetwear for the modern disruptor. Silicon-washed tees, hoodies & more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+</head>
+<body>
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-logo">URBAN ROYALE</div>
+            <div class="preloader-bar"><div class="preloader-progress"></div></div>
+            <div class="preloader-text">LOADING EXPERIENCE</div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- PARTICLE CANVAS -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- NOISE OVERLAY -->
+    <div class="noise-overlay"></div>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar" id="announcementBar">
+        <div class="announcement-track">
+            <span class="announcement-item">🔥 NEW COLLECTION OUT NOW</span>
+            <span class="announcement-item">Premium Silicon-Washed Tees</span>
+            <span class="announcement-item">⚡ 180 GSM Poly-Cotton Blend</span>
+            <span class="announcement-item">🖤 Urban Royale</span>
+            <span class="announcement-item">🔥 NEW COLLECTION OUT NOW</span>
+            <span class="announcement-item">Premium Silicon-Washed Tees</span>
+            <span class="announcement-item">⚡ 180 GSM Poly-Cotton Blend</span>
+            <span class="announcement-item">🖤 Urban Royale</span>
+            <span class="announcement-item">🔥 NEW COLLECTION OUT NOW</span>
+            <span class="announcement-item">Premium Silicon-Washed Tees</span>
+            <span class="announcement-item">⚡ 180 GSM Poly-Cotton Blend</span>
+            <span class="announcement-item">🖤 Urban Royale</span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <nav class="nav-left">
+                <a href="#home" class="nav-link active" data-nav>Home</a>
+                <a href="#catalog" class="nav-link" data-nav>Catalog</a>
+                <a href="#about" class="nav-link" data-nav>About</a>
+                <a href="#contact" class="nav-link" data-nav>Contact</a>
+            </nav>
+            <a href="#home" class="logo" data-magnetic>
+                <span class="logo-text">URBAN ROYALE</span>
+            </a>
+            <div class="nav-right">
+                <button class="icon-btn" id="searchToggle" data-magnetic aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+                <button class="icon-btn" id="accountToggle" data-magnetic aria-label="Account">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
+                <button class="icon-btn cart-btn" id="cartToggle" data-magnetic aria-label="Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="hamburger" id="menuToggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+            <nav class="mobile-nav">
+                <a href="#home" class="mobile-nav-link" data-mobile-nav>Home</a>
+                <a href="#catalog" class="mobile-nav-link" data-mobile-nav>Catalog</a>
+                <a href="#about" class="mobile-nav-link" data-mobile-nav>About</a>
+                <a href="#contact" class="mobile-nav-link" data-mobile-nav>Contact</a>
+            </nav>
+            <div class="mobile-menu-footer">
+                <div class="social-links">
+                    <a href="#" data-magnetic>Instagram</a>
+                    <a href="#" data-magnetic>Twitter</a>
+                    <a href="#" data-magnetic>TikTok</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-overlay-inner">
+            <button class="search-close" id="searchClose" aria-label="Close search">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="search-content">
+                <h3 class="search-title">What are you looking for?</h3>
+                <div class="search-input-wrap">
+                    <input type="text" class="search-input" placeholder="Search products..." id="searchInput">
+                    <button class="search-submit" aria-label="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </button>
+                </div>
+                <div class="search-tags">
+                    <span class="search-tag">T-Shirts</span>
+                    <span class="search-tag">Silicon Washed</span>
+                    <span class="search-tag">New Arrivals</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cartClose" aria-label="Close cart">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <p>Your cart is empty</p>
+                <a href="#catalog" class="btn btn-primary" data-close-cart>Shop Now</a>
+            </div>
+        </div>
+        <div class="cart-drawer-footer" id="cartFooter" style="display:none;">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <p class="cart-note">Shipping & taxes calculated at checkout</p>
+            <button class="btn btn-primary btn-full" id="checkoutBtn">Checkout</button>
+            <button class="btn btn-outline btn-full" id="viewCartBtn">View Cart</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-bg">
+                <div class="hero-gradient"></div>
+                <div class="hero-grid-overlay"></div>
+                <video class="hero-video" autoplay muted loop playsinline>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-people-in-a-dark-studio-with-smoke-and-neon-lights-50186-large.mp4" type="video/mp4">
+                </video>
+                <div class="hero-video-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge" data-reveal>
+                    <span class="badge-dot"></span>
+                    NEW COLLECTION 2026
+                </div>
+                <h1 class="hero-title" data-reveal>
+                    <span class="hero-line"><span class="hero-word">URBAN</span></span>
+                    <span class="hero-line"><span class="hero-word">ROYALE</span></span>
+                    <span class="hero-line"><span class="hero-word accent">COLLECTION</span></span>
+                </h1>
+                <p class="hero-subtitle" data-reveal>Premium silicon-washed tees for the modern disruptor. 180 GSM poly-cotton blend that breaks convention.</p>
+                <div class="hero-actions" data-reveal>
+                    <a href="#catalog" class="btn btn-primary btn-lg" data-magnetic>
+                        <span>SHOP NOW</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <a href="#about" class="btn btn-ghost btn-lg" data-magnetic>Our Story</a>
+                </div>
+                <div class="hero-stats" data-reveal>
+                    <div class="stat">
+                        <span class="stat-number" data-count="2">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Products</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="7">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Colors</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="6">0</span><span class="stat-suffix">+</span>
+                        <span class="stat-label">Sizes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- MARQUEE SECTION -->
+        <section class="marquee-section">
+            <div class="marquee">
+                <div class="marquee-content">
+                    <span class="marquee-item">★ SILICON WASHED</span>
+                    <span class="marquee-item">★ 180 GSM</span>
+                    <span class="marquee-item">★ PREMIUM QUALITY</span>
+                    <span class="marquee-item">★ UNISEX FIT</span>
+                    <span class="marquee-item">★ 7 COLORS</span>
+                    <span class="marquee-item">★ SILICON WASHED</span>
+                    <span class="marquee-item">★ 180 GSM</span>
+                    <span class="marquee-item">★ PREMIUM QUALITY</span>
+                    <span class="marquee-item">★ UNISEX FIT</span>
+                    <span class="marquee-item">★ 7 COLORS</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES SECTION -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-tag">Categories</span>
+                    <h2 class="section-title">SHOP BY <span class="accent">VIBE</span></h2>
+                    <p class="section-subtitle">Find your aesthetic. Every piece tells a story.</p>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card" data-reveal data-tilt>
+                        <div class="category-img">
+                            <div class="category-gradient" style="background: linear-gradient(135deg, #1a1a2e, #16213e)"></div>
+                            <div class="category-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.38 3.46L16 2 12 5 8 2 3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                            </div>
+                        </div>
+                        <div class="category-info">
+                            <h3 class="category-name">T-Shirts</h3>
+                            <span class="category-count">Premium Quality</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-reveal data-tilt>
+                        <div class="category-img">
+                            <div class="category-gradient" style="background: linear-gradient(135deg, #0f0f0f, #1a0a0a)"></div>
+                            <div class="category-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            </div>
+                        </div>
+                        <div class="category-info">
+                            <h3 class="category-name">Silicon Washed</h3>
+                            <span class="category-count">Ultra Soft</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-reveal data-tilt>
+                        <div class="category-img">
+                            <div class="category-gradient" style="background: linear-gradient(135deg, #1a1a1a, #2d1b1b)"></div>
+                            <div class="category-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                            </div>
+                        </div>
+                        <div class="category-info">
+                            <h3 class="category-name">Unisex Fit</h3>
+                            <span class="category-count">For Everyone</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-reveal data-tilt>
+                        <div class="category-img">
+                            <div class="category-gradient" style="background: linear-gradient(135deg, #0a0a0f, #1a0a2e)"></div>
+                            <div class="category-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                        </div>
+                        <div class="category-info">
+                            <h3 class="category-name">New Arrivals</h3>
+                            <span class="category-count">7 Colors</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="products-section" id="catalog">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-tag">Featured</span>
+                    <h2 class="section-title">TRENDING <span class="accent">NOW</span></h2>
+                    <p class="section-subtitle">The pieces everyone's talking about. Grab yours before they're gone.</p>
+                </div>
+                <div class="product-filters" data-reveal>
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="tshirts">T-Shirts</button>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products injected by JS -->
+                </div>
+                <div class="products-footer" data-reveal>
+                    <a href="#catalog" class="btn btn-outline btn-lg" data-magnetic>View All Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARALLAX BANNER -->
+        <section class="parallax-banner">
+            <div class="parallax-bg" data-parallax>
+                <div class="parallax-overlay"></div>
+                <video class="parallax-video" autoplay muted loop playsinline>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-men-walking-in-the-night-34409-large.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="parallax-content" data-reveal>
+                <h2 class="parallax-title">DESIGNED TO <span class="accent">DISRUPT</span></h2>
+                <p class="parallax-text">Luxury staples for the modern disruptor. Silicon-washed, 180 GSM poly-cotton blend that breaks convention and redefines presence. This isn't just fashion — it's a statement.</p>
+                <a href="#catalog" class="btn btn-primary btn-lg" data-magnetic>Explore Collection</a>
+            </div>
+        </section>
+
+        <!-- MISSION SECTION -->
+        <section class="mission-section" id="about">
+            <div class="container">
+                <div class="mission-grid">
+                    <div class="mission-content" data-reveal>
+                        <span class="section-tag">Our Mission</span>
+                        <h2 class="section-title-left">WE DON'T FOLLOW <span class="accent">TRENDS</span></h2>
+                        <p class="mission-text">We create them. Every piece in our collection is designed for those who dare to stand out. We believe fashion should be an extension of your personality — bold, unapologetic, and uniquely yours.</p>
+                        <p class="mission-text">From premium silicon-washed fabrics to clean, minimal designs, we pour passion into every stitch. Our mission is simple: make you feel like the most confident version of yourself.</p>
+                        <a href="#contact" class="btn btn-primary" data-magnetic>Join the Movement</a>
+                    </div>
+                    <div class="mission-visual" data-reveal>
+                        <div class="mission-image-stack">
+                            <div class="mission-img mission-img-1"></div>
+                            <div class="mission-img mission-img-2"></div>
+                            <div class="mission-float-card">
+                                <span class="float-card-number">180</span>
+                                <span class="float-card-text">GSM Premium Fabric</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENTO GRID FEATURES -->
+        <section class="bento-section">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-tag">Why Us</span>
+                    <h2 class="section-title">THE <span class="accent">URBAN ROYALE</span> DIFFERENCE</h2>
+                </div>
+                <div class="bento-grid">
+                    <div class="bento-card bento-lg" data-reveal>
+                        <div class="bento-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3 class="bento-title">Premium Quality</h3>
+                        <p class="bento-text">180 GSM poly-cotton blend. Silicon-washed for ultra-soft feel. Built to last through countless washes.</p>
+                        <div class="bento-glow"></div>
+                    </div>
+                    <div class="bento-card" data-reveal>
+                        <div class="bento-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3 class="bento-title">Fast Shipping</h3>
+                        <p class="bento-text">Track every step of your order's journey. All orders include tracking.</p>
+                    </div>
+                    <div class="bento-card" data-reveal>
+                        <div class="bento-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <h3 class="bento-title">Unisex Fit</h3>
+                        <p class="bento-text">Relaxed, easy fit designed to suit every body type. For everyone.</p>
+                    </div>
+                    <div class="bento-card bento-wide" data-reveal>
+                        <div class="bento-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <h3 class="bento-title">7 Color Options</h3>
+                        <p class="bento-text">From classic Black to vibrant Red and Purple melange - find your perfect color.</p>
+                    </div>
+                    <div class="bento-card" data-reveal>
+                        <div class="bento-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h3 class="bento-title">24/7 Support</h3>
+                        <p class="bento-text">Questions? Our team is always here to help. Chat with us anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-tag">Reviews</span>
+                    <h2 class="section-title">WHAT PEOPLE <span class="accent">SAY</span></h2>
+                </div>
+                <div class="testimonials-track" id="testimonialsTrack">
+                    <div class="testimonial-card" data-reveal>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"The quality is unreal. The silicon-washed fabric feels so premium and soft. Urban Royale is the real deal!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #e74c3c, #c0392b)"></div>
+                            <div>
+                                <span class="testimonial-name">Happy Customer</span>
+                                <span class="testimonial-location">India</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card" data-reveal>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"I get stopped on the street every time I wear my Urban Royale tee. The fit is perfect and the fabric is amazing."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #3498db, #2980b9)"></div>
+                            <div>
+                                <span class="testimonial-name">Satisfied Buyer</span>
+                                <span class="testimonial-location">India</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card" data-reveal>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"Fast shipping, amazing packaging, and the t-shirt is absolutely fire. Will be ordering again soon!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #2ecc71, #27ae60)"></div>
+                            <div>
+                                <span class="testimonial-name">Loyal Fan</span>
+                                <span class="testimonial-location">India</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card" data-reveal>
+                        <div class="testimonial-stars">★★★★★</div>
+                        <p class="testimonial-text">"The 180 GSM fabric is perfect - not too heavy, not too light. Exactly what I was looking for in a premium tee."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #9b59b6, #8e44ad)"></div>
+                            <div>
+                                <span class="testimonial-name">Style Enthusiast</span>
+                                <span class="testimonial-location">India</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSTAGRAM FEED -->
+        <section class="instagram-section">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-tag">@urbanroyale</span>
+                    <h2 class="section-title">JOIN THE <span class="accent">FAMILY</span></h2>
+                    <p class="section-subtitle">Tag @urbanroyale for a chance to be featured</p>
+                </div>
+            </div>
+            <div class="instagram-grid" data-reveal>
+                <div class="instagram-item"><div class="instagram-placeholder" style="background: linear-gradient(135deg, #1a1a2e, #0f3460)"><span>📸</span></div></div>
+                <div class="instagram-item"><div class="instagram-placeholder" style="background: linear-gradient(135deg, #2d1b1b, #1a1a2e)"><span>📸</span></div></div>
+                <div class="instagram-item"><div class="instagram-placeholder" style="background: linear-gradient(135deg, #0f0f0f, #1a0a2e)"><span>📸</span></div></div>
+                <div class="instagram-item"><div class="instagram-placeholder" style="background: linear-gradient(135deg, #1a1a1a, #2d0a0a)"><span>📸</span></div></div>
+                <div class="instagram-item"><div class="instagram-placeholder" style="background: linear-gradient(135deg, #0a0a1a, #1a1a1a)"><span>📸</span></div></div>
+                <div class="instagram-item"><div class="instagram-placeholder" style="background: linear-gradient(135deg, #1a0a0a, #0a0a1a)"><span>📸</span></div></div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-card" data-reveal>
+                    <div class="newsletter-bg">
+                        <div class="newsletter-orb newsletter-orb-1"></div>
+                        <div class="newsletter-orb newsletter-orb-2"></div>
+                    </div>
+                    <div class="newsletter-content">
+                        <h2 class="newsletter-title">GET <span class="accent">EXCLUSIVE</span> ACCESS</h2>
+                        <p class="newsletter-text">Subscribe to our newsletter for exclusive drops, early access, and member-only discounts.</p>
+                        <form class="newsletter-form" id="newsletterForm">
+                            <div class="newsletter-input-wrap">
+                                <input type="email" placeholder="Enter your email" class="newsletter-input" required>
+                                <button type="submit" class="btn btn-primary" data-magnetic>
+                                    <span>Subscribe</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </button>
+                            </div>
+                        </form>
+                        <p class="newsletter-disclaimer">No spam, ever. Unsubscribe anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-tag">Contact</span>
+                    <h2 class="section-title">GET IN <span class="accent">TOUCH</span></h2>
+                    <p class="section-subtitle">Have a question? We'd love to hear from you.</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-form-wrap" data-reveal>
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-group">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-input" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" placeholder="your@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subject</label>
+                                <select class="form-input form-select">
+                                    <option value="">Select a topic</option>
+                                    <option value="order">Order Inquiry</option>
+                                    <option value="return">Returns & Exchanges</option>
+                                    <option value="wholesale">Wholesale</option>
+                                    <option value="collab">Collaboration</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-input form-textarea" placeholder="Tell us what's on your mind..." rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" data-magnetic>Send Message</button>
+                        </form>
+                    </div>
+                    <div class="contact-info" data-reveal>
+                        <div class="contact-info-card">
+                            <div class="contact-info-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>hello@urbanroyale.co</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-card">
+                            <div class="contact-info-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <h4>Visit Us</h4>
+                                <p>India</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-card">
+                            <div class="contact-info-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+91 XXXXX XXXXX</p>
+                            </div>
+                        </div>
+                        <div class="social-links-grid">
+                            <a href="#" class="social-link-card" data-magnetic>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="#" class="social-link-card" data-magnetic>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                                <span>Twitter</span>
+                            </a>
+                            <a href="#" class="social-link-card" data-magnetic>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.43v-7.15a8.16 8.16 0 005.58 2.18v-3.45a4.85 4.85 0 01-5.58-2.18h5.58z"/></svg>
+                                <span>TikTok</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="footer-logo">URBAN ROYALE</span>
+                    <p class="footer-desc">Premium streetwear for the modern disruptor. Breaking conventions since 2024.</p>
+                    <div class="footer-social">
+                        <a href="#" class="footer-social-link" data-magnetic aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="#" class="footer-social-link" data-magnetic aria-label="Twitter">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                        <a href="#" class="footer-social-link" data-magnetic aria-label="TikTok">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                        </a>
+                        <a href="#" class="footer-social-link" data-magnetic aria-label="YouTube">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#catalog">All Products</a></li>
+                        <li><a href="#catalog">T-Shirts</a></li>
+                        <li><a href="#catalog">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Urban Royale. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI CHATBOT -->
+    <div class="chatbot" id="chatbot">
+        <button class="chatbot-toggle" id="chatbotToggle" data-magnetic aria-label="Open chat">
+            <svg class="chatbot-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg class="chatbot-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <div class="chatbot-header-info">
+                    <div class="chatbot-avatar">
+                        <div class="chatbot-avatar-pulse"></div>
+                        <span>AI</span>
+                    </div>
+                    <div>
+                        <h4>URBAN ROYALE AI</h4>
+                        <span class="chatbot-status">Online • Powered by Groq</span>
+                        <div class="provider-badges">
+                            <span class="provider-badge" data-provider="groq" title="Groq">G</span>
+                            <span class="provider-badge" data-provider="openrouter" title="OpenRouter">OR</span>
+                            <span class="provider-badge" data-provider="gemini" title="Gemini">Ge</span>
+                            <span class="provider-badge" data-provider="nvidia" title="NVIDIA">N</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="chatbot-minimize" id="chatbotMinimize" aria-label="Minimize chat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chat-message bot">
+                    <div class="chat-bubble bot-bubble">
+                        Hey there! 👋 I'm the Urban Royale AI assistant. I can help you find products, track orders, or answer any questions about our brand. What's up?
+                    </div>
+                    <div class="chat-suggestions">
+                        <button class="chat-suggestion" data-msg="Show me new arrivals">🆕 New Arrivals</button>
+                        <button class="chat-suggestion" data-msg="What sizes do you have?">📏 Size Guide</button>
+                        <button class="chat-suggestion" data-msg="Track my order">📦 Track Order</button>
+                        <button class="chat-suggestion" data-msg="Tell me about your brand">ℹ️ About Brand</button>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-typing" id="chatbotTyping" style="display:none">
+                <div class="typing-indicator"><span></span><span></span><span></span></div>
+                <span>AI is thinking...</span>
+            </div>
+            <form class="chatbot-input-area" id="chatbotForm">
+                <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type your message..." autocomplete="off">
+                <button type="submit" class="chatbot-send" aria-label="Send message">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
